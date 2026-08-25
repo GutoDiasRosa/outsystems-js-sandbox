@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!--
+    Licensed to the Apache Software Foundation (ASF) under one
+    or more contributor license agreements.  See the NOTICE file
+    distributed with this work for additional information
+    regarding copyright ownership.  The ASF licenses this file
+    to you under the Apache License, Version 2.0 (the
+    "License"); you may not use this file except in compliance
+    with the License.  You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+    Unless required by applicable law or agreed to in writing,
+    software distributed under the License is distributed on an
+    "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+     KIND, either express or implied.  See the License for the
+    specific language governing permissions and limitations
+    under the License.
+-->
+<html>
+    <head>
+        <meta charset="utf-8">
+        <!--
+        Customize this policy to fit your own app's needs. For more guidance, please refer to the docs:
+            https://cordova.apache.org/docs/en/latest/
+        Some notes:
+            * https://ssl.gstatic.com is required only on Android and is needed for TalkBack to function properly
+            * Disables use of inline scripts in order to mitigate risk of XSS vulnerabilities. To change this:
+                * Enable inline JS: add 'unsafe-inline' to default-src
+        -->
+        <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: https://ssl.gstatic.com 'unsafe-eval'; style-src 'self' 'unsafe-inline'; media-src *; img-src 'self' data: content:;">
+        <meta name="format-detection" content="telephone=no">
+        <meta name="msapplication-tap-highlight" content="no">
+        <meta name="viewport" content="initial-scale=1, width=device-width, viewport-fit=cover">
+        <meta name="color-scheme" content="light dark">
+        <link rel="stylesheet" href="css/index.css">
+        <title>OutSystems JS Sandbox</title>
+    </head>
+    <body>
+        <div id="sandbox">
+            <header>
+                <h1>OutSystems JS Sandbox</h1>
+                <div id="deviceready" class="blink">
+                    <span class="event listening">Connecting to Device&hellip;</span>
+                    <span class="event received">Device Ready &mdash; <span id="device-summary"></span></span>
+                </div>
+            </header>
+
+            <section class="panel">
+                <h2>1. $parameters (JSON) &mdash; simulates a JavaScript node's input parameters</h2>
+                <textarea id="params-input" rows="4">{
+  "Name": "Ana",
+  "Count": 3
+}</textarea>
+            </section>
+
+            <section class="panel">
+                <h2>2. JavaScript &mdash; write it exactly as it would go inside the node</h2>
+                <textarea id="code-input" rows="10">// Available in scope, just like in an OutSystems JavaScript node:
+//   $parameters  -> input/output parameters
+//   console      -> log/warn/error, shown below
+//   $            -> jQuery
+console.log("Hello " + $parameters.Name);
+
+for (var i = 0; i < $parameters.Count; i++) {
+    console.log("iteration " + i);
+}
+
+// Output parameters: just assign back onto $parameters
+$parameters.Greeting = "Hello " + $parameters.Name + "!";</textarea>
+                <button id="run-btn">Run</button>
+            </section>
+
+            <section class="panel">
+                <h2>3. Console output</h2>
+                <pre id="console-output">(nothing run yet)</pre>
+            </section>
+
+            <section class="panel">
+                <h2>4. $parameters after execution (your "output parameters")</h2>
+                <pre id="params-output">(nothing run yet)</pre>
+            </section>
+
+            <section class="panel">
+                <h2>5. Cordova device bridge &mdash; same plugins an OutSystems Mobile app uses</h2>
+                <div class="btn-row">
+                    <button id="btn-device-info">Device Info</button>
+                    <button id="btn-network-info">Network Info</button>
+                    <button id="btn-geolocation">Get Location</button>
+                    <button id="btn-vibrate">Vibrate</button>
+                </div>
+                <pre id="plugin-output">(nothing run yet)</pre>
+            </section>
+        </div>
+        <script src="cordova.js"></script>
+        <script src="js/pdf-proxy-mock.js"></script>
+        <script src="js/lib/jquery.min.js"></script>
+        <script src="js/outsystems-mock.js"></script>
+        <script src="js/index.js"></script>
+    </body>
+</html>

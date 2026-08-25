@@ -1,0 +1,46 @@
+{
+  "prepare_queue": {
+    "installed": [],
+    "uninstalled": []
+  },
+  "config_munge": {
+    "files": {}
+  },
+  "installed_plugins": {
+    "cordova-plugin-device": {
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    },
+    "cordova-plugin-network-information": {
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    },
+    "cordova-plugin-geolocation": {
+      "GPS_REQUIRED": "true",
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    },
+    "cordova-plugin-camera": {
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    },
+    "cordova-plugin-file": {
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    },
+    "cordova-plugin-dialogs": {
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    },
+    "cordova-plugin-vibration": {
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    },
+    "cordova-plugin-splashscreen": {
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    },
+    "cordova-plugin-statusbar": {
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    },
+    "cordova-plugin-whitelist": {
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    },
+    "cordova-pdf-generator": {
+      "PACKAGE_NAME": "com.example.outsystemssandbox"
+    }
+  },
+  "dependent_plugins": {}
+}
